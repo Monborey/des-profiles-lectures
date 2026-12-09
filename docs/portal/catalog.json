@@ -14,15 +14,6 @@
   "iter": 250000,
   "items": [
     {
-      "id": "des-services",
-      "title": "DES Services — Company Profile 2026",
-      "desc": "Dynamic Engineering Steels: design, fabrication, installation, maintenance and supply. Team, services, project references, customers.",
-      "group": "customer",
-      "kind": "slides",
-      "locked": true,
-      "size": 8319634
-    },
-    {
       "id": "plc-s7-1200",
       "title": "[1] Siemens S7-1200 PLC Course",
       "desc": "26 interactive lessons: automation basics, TIA Portal, bit logic, timers, counters, math/move/compare, safety, HMI, PID. Quizzes included.",
