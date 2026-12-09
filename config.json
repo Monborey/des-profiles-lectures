@@ -1,0 +1,49 @@
+{
+  "siteTitle": "DES · Company Profiles & Lectures",
+  "owner": "ReyRey · DES",
+  "groups": {
+    "customer": { "label": "Company Profiles", "audience": "For customers" },
+    "student":  { "label": "Lectures & TP",    "audience": "For students" }
+  },
+  "items": [
+    {
+      "id": "des-services",
+      "title": "DES Services — Company Profile 2026",
+      "desc": "Dynamic Engineering Steels: design, fabrication, installation, maintenance and supply. Team, services, project references, customers.",
+      "group": "customer",
+      "kind": "slides",
+      "locked": true,
+      "pdf": "[4]Profile_Company_DES_Services/DES Service Profile - 2026 (DES).pdf",
+      "source": "build/decks/des-services"
+    },
+    {
+      "id": "m3-trading",
+      "title": "M3 Tech Solution — Company Profile",
+      "desc": "M3 TECH SOLUTION CO., LTD: mechanical, electrical and automation equipment, service and support.",
+      "group": "customer",
+      "kind": "slides",
+      "locked": true,
+      "pdf": "[5]Profile_Company_M3_Trading/M3 - Company Profile v1.0.pdf",
+      "source": "build/decks/m3-trading"
+    },
+    {
+      "id": "des-x-m3",
+      "title": "DES × M3 — Service & Trading Profile 2026",
+      "desc": "Combined DES service profile with M3 trading: mechanical, electrical and automation equipment.",
+      "group": "customer",
+      "kind": "slides",
+      "locked": true,
+      "pdf": "[6]Profile_Company_DESxM3/DES Service Profile - 2026 (DES-T) (1).pdf",
+      "source": "build/decks/des-x-m3"
+    },
+    {
+      "id": "plc-s7-1200",
+      "title": "[1] Siemens S7-1200 PLC Course",
+      "desc": "26 interactive lessons: automation basics, TIA Portal, bit logic, timers, counters, math/move/compare, safety, HMI, PID. Quizzes included.",
+      "group": "student",
+      "kind": "lecture",
+      "locked": true,
+      "source": "[1]PLC_HTML_Lectures"
+    }
+  ]
+}

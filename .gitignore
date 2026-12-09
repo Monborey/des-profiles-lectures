@@ -1,0 +1,11 @@
+# --- PRIVATE: never push these (sources are published only via docs/, encrypted when locked)
+secrets.json
+[[]1[]]*/
+[[]2[]]*/
+[[]3[]]*/
+[[]4[]]*/
+[[]5[]]*/
+[[]6[]]*/
+build/
+.venv/
+.DS_Store

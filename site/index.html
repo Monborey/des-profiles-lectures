@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>DES · Company Profiles & Lectures</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="logo">DES</div>
+  <div>
+    <h1 id="siteTitle">Company Profiles & Lectures</h1>
+    <p class="muted" id="owner"></p>
+  </div>
+</header>
+
+<main id="main">
+  <p class="muted" id="loading">Loading…</p>
+</main>
+
+<footer class="muted">
+  🔒 Locked items are encrypted (AES-256). Ask the owner for the password.
+  <a href="index.html" id="allLink" hidden>Show all items</a>
+</footer>
+
+<dialog id="dlg">
+  <form method="dialog" id="pwForm">
+    <h2 id="dlgTitle">Unlock</h2>
+    <p class="muted" id="dlgSub"></p>
+    <input type="password" id="pw" placeholder="Password" autocomplete="current-password" required>
+    <p class="err" id="err"></p>
+    <div class="progress" id="prog" hidden><div></div></div>
+    <menu>
+      <button type="button" class="ghost" id="cancel">Cancel</button>
+      <button type="submit" class="primary" id="go">Unlock & open</button>
+    </menu>
+  </form>
+</dialog>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
