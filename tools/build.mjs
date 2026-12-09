@@ -9,7 +9,8 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = path.join(ROOT, 'docs');
+const SITE = path.join(ROOT, 'docs');          // public DES website (from ./website)
+const OUT = path.join(SITE, 'portal');          // password-protected members area
 const ITER = 250000; // PBKDF2 iterations (must match site/app.js)
 
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'config.json'), 'utf8'));
@@ -55,12 +56,13 @@ function encryptItem(srcDir, password) {
   return { data: Buffer.concat([salt, iv, ct]), count: files.length };
 }
 
-// fresh output
-fs.rmSync(OUT, { recursive: true, force: true });
+// fresh output: public website at the root, members portal in /portal
+fs.rmSync(SITE, { recursive: true, force: true });
+fs.cpSync(path.join(ROOT, 'website'), SITE, { recursive: true, filter: s => !path.basename(s).startsWith('.') });
+fs.writeFileSync(path.join(SITE, '.nojekyll'), '');
 fs.mkdirSync(path.join(OUT, 'vault'), { recursive: true });
 fs.mkdirSync(path.join(OUT, 'open'), { recursive: true });
 for (const f of ['index.html', 'app.js', 'style.css', 'sw.js']) fs.copyFileSync(path.join(ROOT, 'site', f), path.join(OUT, f));
-fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 
 const catalog = { siteTitle: cfg.siteTitle, owner: cfg.owner, groups: cfg.groups, iter: ITER, items: [] };
 for (const it of cfg.items) {
@@ -84,4 +86,4 @@ for (const it of cfg.items) {
   catalog.items.push(pub);
 }
 fs.writeFileSync(path.join(OUT, 'catalog.json'), JSON.stringify(catalog, null, 2));
-console.log(`\nDone → ${path.relative(ROOT, OUT)}/  (${catalog.items.length} items)`);
+console.log(`\nDone → ${path.relative(ROOT, SITE)}/ (website) + ${path.relative(ROOT, OUT)}/ (${catalog.items.length} items)`);
