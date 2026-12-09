@@ -10,7 +10,8 @@ needed) or **🔓 Unlocked** (open to anyone with the link).
 |---|---|---|
 | `[1]…[6]…/` | Your original lectures and PDFs | **No** (private) |
 | `secrets.json` | Passwords: `customer` (profiles) and `student` (lectures) | **No** |
-| `build/decks/` | Profile PDFs converted to HTML slides | **No** |
+| `profiles/` | Designed company profile slides (HTML) | **No** |
+| `build/` | Photos extracted from the PDFs | **No** |
 | `config.json` | List of items, with `locked: true/false` | Yes |
 | `site/`, `tools/` | Dashboard code and build scripts | Yes |
 | `docs/` | **The published website** (built output) | Yes |
@@ -35,11 +36,30 @@ Old passwords stop working for new visitors. People who already unlocked an item
 device keep that copy until they click **Lock again** or clear their browser data.
 After a rebuild, the dashboard asks for the password again.
 
+### Edit the designed company profiles
+The three profiles are hand-built HTML slides in `profiles/<id>/index.html`. They share one
+"Bold Industrial" theme in `profiles/_shared/` (`deck.css` holds the look, `deck.js` the controls).
+M3 uses the same theme with `class="theme-m3"` on `<body>`.
+
+- **Change text:** edit `profiles/<id>/index.html` directly.
+- **Change or add a photo:** write it as `img/des/<file>`, `img/m3/<file>` or `img/dxm/<file>`.
+  Use a file name from `build/img/des-services/`, `m3-trading/` or `des-x-m3/`, then run
+  `.venv/bin/python tools/collect_profile_images.py`.
+  This copies only the photos used, as small WebP files, and fixes the file extensions in the HTML.
+- **Preview:** `cd profiles && python3 -m http.server 8001`, then open http://localhost:8001/des-services/
+- **Publish:** `node tools/build.mjs`
+
+Slide controls: `→`/`Space` next, `←` back, `F` full screen, `G` grid of all slides, click a photo to
+zoom (click again for full size), and swipe on phones.
+
+`profiles/` is git-ignored because it contains your photos, names and contacts. Keep your own
+backup of it.
+
 ### Add a new company profile PDF
-1. Put the PDF in a folder, e.g. `[7]Profile_Company_X/X.pdf`.
-2. Add an item to `config.json` with `"kind": "slides"`, `"pdf": "<path>"` and
-   `"source": "build/decks/<id>"`.
-3. `.venv/bin/python tools/render_profiles.py <id>`, then `node tools/build.mjs`.
+1. Put the PDF in a folder, e.g. `[7]Profile_Company_X/X.pdf`, and add it to `config.json`.
+2. `.venv/bin/python tools/extract_images.py <id>` pulls its photos into `build/img/<id>/`.
+3. Copy an existing `profiles/<deck>/index.html` as a starting point, then run the collect and build steps above.
+   (For a quick version without redesigning, `tools/render_profiles.py` turns the PDF pages into simple image slides.)
 
 ### Add a new lecture or TP (e.g. `[2]Machine_learning_Lectures`)
 1. The folder needs an `index.html` as its start page.

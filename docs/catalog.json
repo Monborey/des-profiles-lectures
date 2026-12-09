@@ -20,25 +20,7 @@
       "group": "customer",
       "kind": "slides",
       "locked": true,
-      "size": 6011682
-    },
-    {
-      "id": "m3-trading",
-      "title": "M3 Tech Solution — Company Profile",
-      "desc": "M3 TECH SOLUTION CO., LTD: mechanical, electrical and automation equipment, service and support.",
-      "group": "customer",
-      "kind": "slides",
-      "locked": true,
-      "size": 2800922
-    },
-    {
-      "id": "des-x-m3",
-      "title": "DES × M3 — Service & Trading Profile 2026",
-      "desc": "Combined DES service profile with M3 trading: mechanical, electrical and automation equipment.",
-      "group": "customer",
-      "kind": "slides",
-      "locked": true,
-      "size": 6755853
+      "size": 8319634
     },
     {
       "id": "plc-s7-1200",
