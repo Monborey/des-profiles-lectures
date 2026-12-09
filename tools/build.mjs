@@ -68,7 +68,7 @@ const catalog = { siteTitle: cfg.siteTitle, owner: cfg.owner, groups: cfg.groups
 for (const it of cfg.items) {
   const src = path.join(ROOT, it.source);
   if (!fs.existsSync(path.join(src, 'index.html'))) {
-    console.error(`✗ ${it.id}: ${it.source}/index.html not found (for PDFs run tools/render_profiles.py first)`);
+    console.error(`✗ ${it.id}: ${it.source}/index.html not found`);
     process.exit(1);
   }
   const pub = { id: it.id, title: it.title, desc: it.desc, group: it.group, kind: it.kind, locked: !!it.locked };
