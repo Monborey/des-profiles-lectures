@@ -26,17 +26,23 @@ A GitHub Pages site with two parts:
 Edit `website/index.html` (text), `website/style.css` (look) or add photos to `website/img/`.
 Then run `node tools/build.mjs` and push. Everything in `website/` is public.
 
-### Manage students (admin)
+### Manage students and DES staff (admin)
 ```bash
 node tools/admin.mjs        # then open http://localhost:8100
 ```
-- **+ Add student**: enter the name, pick the lectures (or *All student lectures*). A password is
+- **+ Add account**: choose **Student** or **DES staff**, enter the name, pick the items
+  (or *All student lectures* / *All staff items*, which also covers items added later). A password is
   generated and a **Login card** is shown: copy it and send it to the student (e.g. by Telegram).
 - **Edit / New password / Disable / Remove** a student at any time.
 - Click **Publish** to rebuild and push. Changes reach students about a minute later.
 - Removing or disabling a student gives their lectures new keys, so their saved copy stops working.
 
 The admin runs only on this Mac. Back up the `private/` folder: it is the only copy of the logins.
+
+### SCADA Dashboard (DES staff)
+`[8]SCADA_Dashboard/` (private, like the lectures) is a simulated SCADA for the dryer + cyclone line:
+`index.html` (screen) and `sim.js` (process model). It is the `scada-dust-line` item in `config.json`,
+group `staff`, so only staff accounts see it. All values are simulated.
 
 ### Lock or unlock an item
 1. In `config.json`, set `"locked": true` or `"locked": false` for the item.

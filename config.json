@@ -9,6 +9,10 @@
     "student": {
       "label": "Lectures & TP",
       "audience": "For students"
+    },
+    "staff": {
+      "label": "SCADA & Tools",
+      "audience": "For DES staff"
     }
   },
   "items": [
@@ -81,6 +85,15 @@
       "locked": true,
       "source": "[1]PLC_HTML_Lectures",
       "chapter": "[06]"
+    },
+    {
+      "id": "scada-dust-line",
+      "title": "SCADA Dashboard · Dust Collection Line 01",
+      "desc": "Simulated SCADA for the rotary dryer, fan and cyclone line: live mimic, alarms, trends, start/stop sequences, manual mode and training faults.",
+      "group": "staff",
+      "kind": "dashboard",
+      "locked": true,
+      "source": "[8]SCADA_Dashboard"
     }
   ]
 }

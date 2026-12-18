@@ -93,11 +93,12 @@ function seal(key, plain) {
 export const lookupId = username =>
   crypto.createHash('sha256').update(LOOKUP_PREFIX + username.trim().toLowerCase()).digest('hex').slice(0, 32);
 
-// Item ids a student may open. "*" means every locked item of the student group.
+// Item ids an account may open. "*" means every locked item of the account's own group
+// (role "student" → group "student", role "staff" → group "staff").
 export function studentItems(st, items) {
   const locked = items.filter(i => i.locked);
-  const ids = new Set(st.items || []);
-  return locked.filter(i => ids.has(i.id) || (ids.has('*') && i.group === 'student')).map(i => i.id);
+  const ids = new Set(st.items || []), group = st.role || 'student';
+  return locked.filter(i => ids.has(i.id) || (ids.has('*') && i.group === group)).map(i => i.id);
 }
 
 export function build({ log = console.log } = {}) {
@@ -136,7 +137,7 @@ export function build({ log = console.log } = {}) {
       fs.writeFileSync(path.join(OUT, 'vault', it.id + '.bin'), data);
       pub.size = data.length;
       pub.v = crypto.createHash('sha256').update(data).digest('hex').slice(0, 16);
-      log(`🔒 ${it.id}: ${files.length} files encrypted (${(data.length / 1e6).toFixed(2)} MB), ${users.length} student(s)`);
+      log(`🔒 ${it.id}: ${files.length} files encrypted (${(data.length / 1e6).toFixed(2)} MB), ${users.length} account(s)`);
     } else {
       const dest = path.join(OUT, 'open', it.id);
       for (const f of files) { fs.mkdirSync(path.dirname(path.join(dest, f.p)), { recursive: true }); fs.writeFileSync(path.join(dest, f.p), f.data); }
@@ -162,7 +163,7 @@ export function build({ log = console.log } = {}) {
   fs.writeFileSync(KEYS, JSON.stringify(keys, null, 2));
   fs.writeFileSync(path.join(OUT, 'catalog.json'), JSON.stringify(catalog, null, 2));
   fs.writeFileSync(path.join(OUT, 'accounts.json'), JSON.stringify(accounts));
-  log(`\nDone → ${path.relative(ROOT, SITE)}/ (website) + ${path.relative(ROOT, OUT)}/ (${catalog.items.length} items, ${active.length} active student logins)`);
+  log(`\nDone → ${path.relative(ROOT, SITE)}/ (website) + ${path.relative(ROOT, OUT)}/ (${catalog.items.length} items, ${active.length} active logins)`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

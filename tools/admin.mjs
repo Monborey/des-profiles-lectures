@@ -1,4 +1,4 @@
-// Student admin for the Members Area. Runs only on this computer.
+// Member admin (students and DES staff) for the Members Area. Runs only on this computer.
 // Usage: node tools/admin.mjs   then open http://localhost:8100
 // Students are saved in private/students.json (never pushed). "Publish" rebuilds docs/ and pushes it.
 import http from 'node:http';
@@ -19,7 +19,10 @@ const LIVE_URL = 'https://monborey.github.io/des-profiles-lectures/portal/';
 const WORDS = `able acid acre aged also arch area army atom aunt away axis baby back bake ball band bank barn base bath beam bean bear beef bell belt bend best bike bird blue boat body bold bone book boot born boss both bowl brave brick bridge brown build bulb busy cake calm camp cane card care cart cash cave cell chair chalk chef chip city clay clip cloud coal coat code coin cold cook cool copper corn cow crab crane crop crow cube cup dark data dawn deck deep deer desk dial disk dock door dove draw drum duck dust eagle earth east easy echo edge egg elbow engine fair farm fast fern field film fire fish flag flame flat flower foam fog folk food foot fork fox frog fruit fuel gate gear gift glass glow goat gold golf good grape grass green grid gull hand harp hawk heat hill home hook horse house iron island jade jam jazz jeep jelly juice jump kale kite king kiwi lake lamp land leaf lemon level light lime lion loaf lock loop lotus lucky mango maple mars mask meadow melon metal milk mint moon moss motor mouse music nail nest night north nose oak ocean olive onion orbit owl paint palm panda paper park pearl pen pepper piano pilot pine pipe plant plum pond pool port pump quiet rabbit radio rain ranch reef rice ring river road robot rock roof rose ruby sail salt sand seed shell ship silk silver sky snow sofa solar spark star steel stone storm sugar sun swan table tiger tile tool tower train tree tulip uncle valve violet wagon water wave wheat whale wind wolf wood yard zebra`.split(/\s+/);
 if (new Set(WORDS).size < 256) throw new Error('word list too short');
 
-const genPassword = () => [0, 1, 2].map(() => WORDS[crypto.randomInt(WORDS.length)]).join('-') + '-' + String(crypto.randomInt(10000)).padStart(4, '0');
+const genPassword = () => {
+  const w = new Set(); while (w.size < 3) w.add(WORDS[crypto.randomInt(WORDS.length)]);   // three different words
+  return [...w].join('-') + '-' + String(crypto.randomInt(10000)).padStart(4, '0');
+};
 const stamp = () => crypto.randomBytes(9).toString('base64url');
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -55,7 +58,8 @@ async function api(method, parts, body) {
     const username = String(body.username || '').trim().toLowerCase();
     if (!/^[a-z0-9][a-z0-9._-]{2,31}$/.test(username)) throw new HttpError(400, 'Username: 3–32 characters, letters, numbers, dot, dash or underscore.');
     if (roster.students.some(s => s.username === username)) throw new HttpError(409, `"${username}" already exists.`);
-    const st = { username, name: String(body.name || '').trim() || username, password: genPassword(), stamp: stamp(),
+    const role = body.role === 'staff' ? 'staff' : 'student';
+    const st = { username, role, name: String(body.name || '').trim() || username, password: genPassword(), stamp: stamp(),
       items: cleanItems(body.items, cfg), active: true, created: today(), note: String(body.note || '').trim() };
     roster.students.push(st); roster.unpublished = true; save(roster);
     return { student: st };
@@ -67,6 +71,7 @@ async function api(method, parts, body) {
       if ('note' in body) st.note = String(body.note).trim();
       if ('items' in body) st.items = cleanItems(body.items, cfg);
       if ('active' in body) st.active = !!body.active;
+      if ('role' in body) st.role = body.role === 'staff' ? 'staff' : 'student';
     } else if (method === 'POST' && parts[2] === 'reset') {
       st.password = genPassword(); st.stamp = stamp();
     } else if (method === 'DELETE') {
@@ -118,4 +123,4 @@ http.createServer(async (req, res) => {
     res.writeHead(e.code || 500, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ error: e.message }));
   }
-}).listen(PORT, '127.0.0.1', () => console.log(`Student admin → http://localhost:${PORT}  (Ctrl+C to stop)`));
+}).listen(PORT, '127.0.0.1', () => console.log(`Member admin → http://localhost:${PORT}  (Ctrl+C to stop)`));

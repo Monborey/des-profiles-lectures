@@ -67,8 +67,8 @@
   function loginView(main) {
     main.insertAdjacentHTML('beforeend', `
       <form class="login" id="loginForm">
-        <h2>Student login</h2>
-        <p class="muted">Log in with the username and password DES gave you.</p>
+        <h2>Member login</h2>
+        <p class="muted">Students and DES staff: log in with the username and password DES gave you.</p>
         <label for="lu">Username</label><input id="lu" autocomplete="username" autocapitalize="none" spellcheck="false" required>
         <label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required>
         <p class="err" id="lerr"></p>
@@ -97,21 +97,21 @@
     const openItems = cat.items.filter(i => !i.locked);
     const mine = session ? cat.items.filter(i => i.locked && session.k[i.id]) : [];
     if (!session) loginView(main);
-    else if (!mine.length) main.insertAdjacentHTML('beforeend', '<p class="warn">No lectures are assigned to your login yet. Ask DES.</p>');
+    else if (!mine.length) main.insertAdjacentHTML('beforeend', '<p class="warn">Nothing is assigned to your login yet. Ask DES.</p>');
 
     const shown = [...mine, ...openItems];
     for (const [g, info] of Object.entries(cat.groups)) {
       const list = shown.filter(i => i.group === g);
       if (!list.length) continue;
-      main.insertAdjacentHTML('beforeend', `<h2 class="sec">${esc(info.label)}</h2><p class="muted sec-sub">${esc(session ? 'Your lectures' : info.audience)}</p>`);
+      main.insertAdjacentHTML('beforeend', `<h2 class="sec">${esc(info.label)}</h2><p class="muted sec-sub">${esc(session ? 'Assigned to you' : info.audience)}</p>`);
       const wrap = document.createElement('div'); wrap.className = 'list'; main.appendChild(wrap);
       for (const it of list) {
         const ready = it.locked && await readyHere(it);
         const badge = !it.locked ? '<span class="badge open">🔓 Open</span>'
-          : ready ? '<span class="badge ready">✓ Saved on this device</span>' : '<span class="badge locked">🔑 Your lecture</span>';
+          : ready ? '<span class="badge ready">✓ Saved on this device</span>' : '<span class="badge locked">🔑 Assigned to you</span>';
         const card = document.createElement('div'); card.className = 'card' + (focus === it.id ? ' focus' : '');
         card.innerHTML = `
-          <div class="row">${badge}<span class="kind">${esc(it.kind === 'slides' ? 'Presentation' : it.kind)}</span></div>
+          <div class="row">${badge}<span class="kind">${esc({ slides: 'Presentation', dashboard: 'Dashboard' }[it.kind] || it.kind)}</span></div>
           <h3>${esc(it.title)}</h3><p>${esc(it.desc)}</p>
           <div class="progress" hidden><div></div></div>
           <div class="actions"><button class="primary">Open</button></div>`;

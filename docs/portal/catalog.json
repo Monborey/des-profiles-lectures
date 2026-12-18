@@ -9,6 +9,10 @@
     "student": {
       "label": "Lectures & TP",
       "audience": "For students"
+    },
+    "staff": {
+      "label": "SCADA & Tools",
+      "audience": "For DES staff"
     }
   },
   "items": [
@@ -20,7 +24,7 @@
       "kind": "lecture",
       "locked": true,
       "size": 117755,
-      "v": "8ab76116c34f1978"
+      "v": "2eac30af84e6f9dc"
     },
     {
       "id": "plc-01",
@@ -30,7 +34,7 @@
       "kind": "lecture",
       "locked": true,
       "size": 157355,
-      "v": "fa036698df4873dd"
+      "v": "534fffe621084441"
     },
     {
       "id": "plc-02",
@@ -40,7 +44,7 @@
       "kind": "lecture",
       "locked": true,
       "size": 113357,
-      "v": "e6219d60644cbd28"
+      "v": "bc18ad9236b42db7"
     },
     {
       "id": "plc-03",
@@ -50,7 +54,7 @@
       "kind": "lecture",
       "locked": true,
       "size": 103373,
-      "v": "ca208c0389db2932"
+      "v": "7db70f81082b32f8"
     },
     {
       "id": "plc-04",
@@ -60,7 +64,7 @@
       "kind": "lecture",
       "locked": true,
       "size": 94028,
-      "v": "712ae23811fddae0"
+      "v": "138d3bc4b2002336"
     },
     {
       "id": "plc-05",
@@ -70,7 +74,7 @@
       "kind": "lecture",
       "locked": true,
       "size": 175618,
-      "v": "e89723341888d271"
+      "v": "235dbe6882613976"
     },
     {
       "id": "plc-06",
@@ -80,7 +84,17 @@
       "kind": "lecture",
       "locked": true,
       "size": 83521,
-      "v": "a8173e0239c5b928"
+      "v": "78ae370bc4b42d50"
+    },
+    {
+      "id": "scada-dust-line",
+      "title": "SCADA Dashboard · Dust Collection Line 01",
+      "desc": "Simulated SCADA for the rotary dryer, fan and cyclone line: live mimic, alarms, trends, start/stop sequences, manual mode and training faults.",
+      "group": "staff",
+      "kind": "dashboard",
+      "locked": true,
+      "size": 40162,
+      "v": "4a1391956fd17e72"
     }
   ]
 }

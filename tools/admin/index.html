@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DES · Student Admin</title>
+<title>DES · Member Admin</title>
 <style>
 :root{--bg:#08131f;--card:#10233a;--card2:#152b46;--line:rgba(255,255,255,.1);--ink:#f3f6fa;--muted:#9fb0c4;--red:#e0312e;--blue:#4d8bff;--green:#4ade80;--amber:#fbbf24}
 *{box-sizing:border-box}
@@ -53,6 +53,9 @@ label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12p
 .items label{display:flex;gap:8px;align-items:center;margin:0;color:var(--ink);font-weight:500}
 .items label.all{font-weight:700;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:2px}
 .items input{width:auto}
+select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
+.role{font-size:11px;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:1px;background:rgba(255,255,255,.08);color:var(--muted)}
+.role.staff{background:rgba(251,191,36,.15);color:var(--amber)}
 menu{display:flex;justify-content:flex-end;gap:8px;padding:0;margin:18px 0 0}
 .card{background:var(--bg);border:1px dashed rgba(224,49,46,.6);border-radius:12px;padding:16px;font-family:ui-monospace,Menlo,monospace;font-size:14px;white-space:pre-wrap;line-height:1.6}
 .hint{color:var(--muted);font-size:13px;margin-top:8px}
@@ -65,35 +68,36 @@ pre.log{background:var(--bg);border:1px solid var(--line);border-radius:10px;pad
 </head>
 <body>
 <header>
-  <div><h1>Student Admin</h1><div class="sub">DES Members Area · runs only on this Mac</div></div>
+  <div><h1>Member Admin</h1><div class="sub">DES Members Area · runs only on this Mac</div></div>
   <span class="spacer"></span>
   <a class="btn" id="liveLink" target="_blank" rel="noopener">Open portal ↗</a>
-  <button class="primary" id="addBtn">+ Add student</button>
+  <button class="primary" id="addBtn">+ Add account</button>
 </header>
 <main>
   <div class="bar" id="bar"><span class="dot"></span><span id="barText">Loading…</span><span class="spacer"></span>
     <button id="previewBtn" title="Build locally without pushing">Preview locally</button>
     <button class="primary" id="publishBtn">Publish</button></div>
   <div class="stats">
-    <div class="stat"><b id="sTotal">0</b><span>students</span></div>
+    <div class="stat"><b id="sTotal">0</b><span>accounts (<span id="sMix">0 students · 0 staff</span>)</span></div>
     <div class="stat"><b id="sActive">0</b><span>active logins</span></div>
-    <div class="stat"><b id="sItems">0</b><span>locked lectures</span></div>
+    <div class="stat"><b id="sItems">0</b><span>locked items</span></div>
   </div>
   <div class="tools"><input id="search" placeholder="Search name or username…" autocomplete="off"></div>
   <table>
-    <thead><tr><th>Student</th><th>Access</th><th>Created</th><th>Status</th><th></th></tr></thead>
+    <thead><tr><th>Account</th><th>Access</th><th>Created</th><th>Status</th><th></th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
-  <p class="hint">Changes are saved on this Mac at once. Students see them only after you click <b>Publish</b>.
-    Removing or disabling a student changes the keys of their lectures, so their saved copy stops working after Publish.</p>
+  <p class="hint">Changes are saved on this Mac at once. Members see them only after you click <b>Publish</b>.
+    Removing or disabling an account changes the keys of its items, so their saved copy stops working after Publish.</p>
 </main>
 
 <dialog id="edit">
   <form id="editForm">
-    <h2 id="editTitle">Add student</h2>
+    <h2 id="editTitle">Add account</h2>
+    <label for="fRole">Account type</label><select id="fRole"><option value="student">Student</option><option value="staff">DES staff</option></select>
     <label for="fName">Full name</label><input id="fName" placeholder="e.g. Sok Dara" required>
     <label for="fUser">Username (used to log in)</label><input id="fUser" placeholder="e.g. sokdara" autocomplete="off" required>
-    <label>Lectures this student can open</label><div class="items" id="fItems"></div>
+    <label>Items this account can open</label><div class="items" id="fItems"></div>
     <label for="fNote">Note (only you see this)</label><input id="fNote" placeholder="e.g. Class 2026-A, phone 012…">
     <p class="err" id="fErr"></p>
     <menu><button type="button" id="editCancel">Cancel</button><button class="primary" id="editSave">Save</button></menu>
@@ -130,6 +134,7 @@ pre.log{background:var(--bg);border:1px solid var(--line);border-radius:10px;pad
     S = await call('GET', 'state');
     $('liveLink').href = S.liveUrl;
     $('sTotal').textContent = S.students.length;
+    $('sMix').textContent = `${S.students.filter(s => (s.role || 'student') === 'student').length} students · ${S.students.filter(s => s.role === 'staff').length} staff`;
     $('sActive').textContent = S.students.filter(s => s.active !== false).length;
     $('sItems').textContent = S.items.length;
     $('bar').classList.toggle('pending', S.unpublished);
@@ -141,11 +146,13 @@ pre.log{background:var(--bg);border:1px solid var(--line);border-radius:10px;pad
     const q = $('search').value.trim().toLowerCase();
     const list = S.students.filter(s => !q || (s.username + ' ' + s.name + ' ' + (s.note || '')).toLowerCase().includes(q));
     $('rows').innerHTML = list.length ? list.map(s => {
-      const access = s.items.includes('*') ? '<span class="chip all">All student lectures</span>'
+      const role = s.role || 'student';
+      const others = s.items.filter(i => i !== '*').map(i => `<span class="chip">${esc(short(i))}</span>`).join('');
+      const access = s.items.includes('*') ? `<span class="chip all">All ${role === 'staff' ? 'staff items' : 'student lectures'}</span>` + others
         : s.items.length ? s.items.map(i => `<span class="chip">${esc(short(i))}</span>`).join('') : '<span class="n">None</span>';
       const on = s.active !== false;
       return `<tr data-u="${esc(s.username)}">
-        <td><div class="u">${esc(s.username)}</div><div class="n">${esc(s.name)}${s.note ? ' · ' + esc(s.note) : ''}</div></td>
+        <td><div class="u">${esc(s.username)}<span class="role ${role}">${role === 'staff' ? 'STAFF' : 'STUDENT'}</span></div><div class="n">${esc(s.name)}${s.note ? ' · ' + esc(s.note) : ''}</div></td>
         <td><div class="chips">${access}</div></td>
         <td class="n">${esc(s.created || '')}</td>
         <td><span class="badge ${on ? 'on' : 'off'}">${on ? 'Active' : 'Disabled'}</span></td>
@@ -156,12 +163,13 @@ pre.log{background:var(--bg);border:1px solid var(--line);border-radius:10px;pad
           <button data-a="toggle">${on ? 'Disable' : 'Enable'}</button>
           <button data-a="del" class="danger">Remove</button>
         </div></td></tr>`;
-    }).join('') : `<tr><td colspan="5" class="empty">${S.students.length ? 'No match.' : 'No students yet. Click <b>+ Add student</b> to create the first login.'}</td></tr>`;
+    }).join('') : `<tr><td colspan="5" class="empty">${S.students.length ? 'No match.' : 'No accounts yet. Click <b>+ Add account</b> to create the first login.'}</td></tr>`;
   }
 
   function loginCard(s) {
-    const items = s.items.includes('*') ? 'All student lectures' : s.items.map(i => S.items.find(x => x.id === i)?.title || i).join('\n  ') || 'None yet';
-    return `DES Members Area\n${S.liveUrl}\n\nName:     ${s.name}\nUsername: ${s.username}\nPassword: ${s.password}\n\nLectures:\n  ${items}\n\nKeep this password private.`;
+    const role = s.role || 'student';
+    const items = (S.items.filter(i => s.items.includes(i.id) || (s.items.includes('*') && i.group === role)).map(i => i.title).join('\n  ')) || 'None yet';
+    return `DES Members Area\n${S.liveUrl}\n\nName:     ${s.name}\nUsername: ${s.username}\nPassword: ${s.password}\n\nAccess:\n  ${items}\n\nKeep this password private.`;
   }
   function showCard(s, fresh) {
     $('cardText').textContent = loginCard(s);
@@ -171,20 +179,29 @@ pre.log{background:var(--bg);border:1px solid var(--line);border-radius:10px;pad
   $('cardCopy').onclick = () => navigator.clipboard.writeText($('cardText').textContent).then(() => toast('Copied'));
   $('cardClose').onclick = () => $('cardDlg').close();
 
+  function renderItems(role, sel) {
+    const all = sel.has('*'), grp = role === 'staff' ? 'staff items' : 'student lectures';
+    $('fItems').innerHTML = `<label class="all"><input type="checkbox" value="*" ${all ? 'checked' : ''}> All ${grp} (also future ones)</label>` +
+      S.items.map(i => `<label><input type="checkbox" value="${esc(i.id)}" ${(all && i.group === role) || sel.has(i.id) ? 'checked' : ''} ${all && i.group === role ? 'disabled' : ''}> ${esc(i.title)}<span class="role ${i.group}">${esc((S.groups[i.group]?.audience || i.group).replace(/^For /, ''))}</span></label>`).join('');
+  }
+  const pickedItems = () => {
+    const role = $('fRole').value, boxes = [...$('fItems').querySelectorAll('input:checked')].map(c => c.value);
+    return boxes.includes('*') ? ['*', ...boxes.filter(id => id !== '*' && S.items.find(i => i.id === id)?.group !== role)] : boxes;
+  };
   function openEdit(s) {
     editing = s || null;
-    $('editTitle').textContent = s ? 'Edit ' + s.username : 'Add student';
+    $('editTitle').textContent = s ? 'Edit ' + s.username : 'Add account';
     $('fName').value = s?.name || ''; $('fUser').value = s?.username || ''; $('fUser').disabled = !!s;
     $('fNote').value = s?.note || ''; $('fErr').textContent = '';
-    const sel = new Set(s ? s.items : ['*']), all = sel.has('*');
-    $('fItems').innerHTML = `<label class="all"><input type="checkbox" value="*" ${all ? 'checked' : ''}> All student lectures (also future ones)</label>` +
-      S.items.map(i => `<label><input type="checkbox" value="${esc(i.id)}" ${all || sel.has(i.id) ? 'checked' : ''} ${all && i.group === 'student' ? 'disabled' : ''}> ${esc(i.title)}</label>`).join('');
-    $('edit').showModal(); (s ? $('fName') : $('fName')).focus();
+    $('fRole').value = s?.role || 'student';
+    renderItems($('fRole').value, new Set(s ? s.items : ['*']));
+    $('edit').showModal(); $('fName').focus();
   }
+  $('fRole').onchange = () => renderItems($('fRole').value, new Set(pickedItems()));
   $('fItems').addEventListener('change', e => {
     if (e.target.value !== '*') return;
-    const on = e.target.checked;
-    $('fItems').querySelectorAll('input:not([value="*"])').forEach(c => { const it = S.items.find(i => i.id === c.value); if (it?.group === 'student') { c.checked = on; c.disabled = on; } });
+    const on = e.target.checked, role = $('fRole').value;
+    $('fItems').querySelectorAll('input:not([value="*"])').forEach(c => { if (S.items.find(i => i.id === c.value)?.group === role) { c.checked = on; c.disabled = on; } });
   });
   $('fName').addEventListener('input', () => {   // suggest a username from the name
     if (editing || $('fUser').dataset.touched) return;
@@ -194,9 +211,7 @@ pre.log{background:var(--bg);border:1px solid var(--line);border-radius:10px;pad
   $('editCancel').onclick = () => $('edit').close();
   $('editForm').onsubmit = async e => {
     e.preventDefault();
-    const boxes = [...$('fItems').querySelectorAll('input:checked')].map(c => c.value);
-    const items = boxes.includes('*') ? ['*', ...boxes.filter(id => S.items.find(i => i.id === id)?.group !== 'student' && id !== '*')] : boxes;
-    const body = { name: $('fName').value, note: $('fNote').value, items };
+    const body = { name: $('fName').value, note: $('fNote').value, items: pickedItems(), role: $('fRole').value };
     try {
       if (editing) { await call('PUT', 'students/' + encodeURIComponent(editing.username), body); $('edit').close(); toast('Saved'); }
       else { const r = await call('POST', 'students', { ...body, username: $('fUser').value }); $('edit').close(); delete $('fUser').dataset.touched; await refresh(); return showCard(r.student, true); }
