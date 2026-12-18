@@ -23,6 +23,7 @@
       <a href="#about">About</a>
       <a href="#services">Services</a>
       <a href="#projects">Projects</a>
+      <a href="#cyclone">Cyclone</a>
       <a href="#workshop">Workshop</a>
       <a href="#team">Team</a>
       <a href="#customers">Customers</a>
@@ -120,6 +121,107 @@
         <div class="pimg"><img loading="lazy" src="img/p11_06.webp" alt=""></div>
         <div class="pbody"><span class="pn">06</span><h3>Safety &amp; 5S System</h3><p>Safety barriers, fencing, boom gates, warning sirens and 5S carts — for zero-accident, well-organized workplaces.</p><span class="more">View photos →</span></div></button>
     </div>
+  </div>
+</section>
+
+<!-- ============ FEATURED: CYCLONE SEPARATOR ============ -->
+<section class="sec cy" id="cyclone">
+  <div class="wrap">
+    <div class="sec-head rv"><div class="kicker">Featured project</div><h2>Cyclone Separator: <span class="hl">design &amp; implementation</span></h2><p>A dust-collection system for a rotary dryer line. DES does the sizing, 3D design, fabrication, installation and commissioning.</p></div>
+
+    <div class="cy-top">
+      <div class="cy-shots">
+        <figure class="rv zoom"><img loading="lazy" src="img/cyc_01.webp" alt="3D model of the cyclone, fan and ducting"><figcaption>3D model: cyclone, fan and ducting</figcaption></figure>
+        <figure class="rv zoom"><img loading="lazy" src="img/cyc_02.webp" alt="Cyclone layout with the rotary dryer and conveyor"><figcaption>Plant layout with rotary dryer and conveyor</figcaption></figure>
+      </div>
+      <div class="card cy-draw rv">
+        <h3>General arrangement</h3>
+        <svg viewBox="0 0 300 380" role="img" aria-label="Cyclone dimension sketch">
+          <g fill="none" stroke="#c6d2df" stroke-width="2">
+            <path d="M100 70 H200 V150 L168 300 H132 L100 150 Z"/>
+            <rect x="125" y="30" width="50" height="80" stroke="#4d8bff" stroke-dasharray="5 4"/>
+            <path d="M125 30 V10 M175 30 V10" stroke="#4d8bff"/>
+            <path d="M200 78 H262 V110 H200" stroke="#e0312e"/>
+            <path d="M136 300 V330 H164 V300" />
+          </g>
+          <g stroke="#6b7d92" stroke-width="1" fill="none">
+            <path d="M100 50 V62 M200 50 V62 M100 56 H200"/>
+            <path d="M70 70 H94 M70 150 H94 M76 70 V150"/>
+            <path d="M40 70 H94 M40 300 H126 M46 70 V300"/>
+            <path d="M270 78 H282 M270 110 H282 M276 78 V110"/>
+            <path d="M132 350 V340 M168 350 V340 M132 345 H168"/>
+          </g>
+          <g fill="#9fb0c4" font-size="13" font-weight="700" font-family="Inter,Arial,sans-serif">
+            <text x="150" y="48" text-anchor="middle">D</text>
+            <text x="150" y="24" fill="#4d8bff" text-anchor="middle">De</text>
+            <text x="84" y="114" text-anchor="middle">h</text>
+            <text x="34" y="190" text-anchor="middle">H</text>
+            <text x="290" y="99">a</text>
+            <text x="231" y="72" fill="#e0312e" text-anchor="middle">b</text>
+            <text x="150" y="366" text-anchor="middle">B</text>
+            <text x="150" y="215" text-anchor="middle" fill="#6b7d92" font-weight="600">cone</text>
+            <text x="232" y="132" fill="#e0312e" font-weight="600" text-anchor="middle">inlet</text>
+          </g>
+        </svg>
+        <p class="cy-note">Stairmand high-efficiency proportions, based on body diameter D.</p>
+      </div>
+    </div>
+
+    <div class="sec-head sub rv"><div class="kicker">Mock-up specification</div><h2>Technical data</h2><p>Indicative values for a 6,000 m³/h unit. We size the final design to each client's duty: airflow, dust type, temperature and emission limit.</p></div>
+    <div class="grid3 cy-spec">
+      <div class="card rv"><h3>Process duty</h3>
+        <table class="spec">
+          <tr><td>Application</td><td>Rotary dryer exhaust</td></tr>
+          <tr><td>Airflow Q</td><td>6,000 m³/h (1.67 m³/s)</td></tr>
+          <tr><td>Gas temperature</td><td>up to 120 °C</td></tr>
+          <tr><td>Dust density ρ<sub>p</sub></td><td>≈ 1,500 kg/m³</td></tr>
+          <tr><td>Inlet velocity</td><td>16.7 m/s</td></tr>
+          <tr><td>Pressure drop</td><td>≈ 1.1 kPa</td></tr>
+          <tr><td>Cut size d<sub>50</sub></td><td>≈ 6.5 µm</td></tr>
+          <tr><td>Efficiency</td><td>≈ 90 % at 20 µm, 98 % at 50 µm</td></tr>
+        </table></div>
+      <div class="card rv"><h3>Cyclone geometry</h3>
+        <table class="spec">
+          <tr><td>Body diameter D</td><td>1,000 mm</td></tr>
+          <tr><td>Inlet a × b</td><td>500 × 200 mm (0.5D × 0.2D)</td></tr>
+          <tr><td>Gas outlet De</td><td>Ø 500 mm (0.5D)</td></tr>
+          <tr><td>Vortex finder S</td><td>500 mm (0.5D)</td></tr>
+          <tr><td>Cylinder height h</td><td>1,500 mm (1.5D)</td></tr>
+          <tr><td>Cone height</td><td>2,500 mm (2.5D)</td></tr>
+          <tr><td>Overall H</td><td>4,000 mm (4D)</td></tr>
+          <tr><td>Dust outlet B</td><td>Ø 375 mm (0.375D)</td></tr>
+        </table></div>
+      <div class="card rv"><h3>Fan, ducting &amp; structure</h3>
+        <table class="spec">
+          <tr><td>Fan</td><td>Centrifugal, radial-blade (dust-laden air)</td></tr>
+          <tr><td>Fan duty</td><td>6,000 m³/h at ≈ 2.5 kPa</td></tr>
+          <tr><td>Motor</td><td>7.5 kW, 4-pole, with VFD</td></tr>
+          <tr><td>Duct</td><td>Ø 350 mm, ≈ 18 m/s, 3 mm CS</td></tr>
+          <tr><td>Shell / cone</td><td>CS 4 mm / 6 mm, wear liner at inlet</td></tr>
+          <tr><td>Dust discharge</td><td>Rotary airlock valve, 0.37 kW</td></tr>
+          <tr><td>Support</td><td>4-leg SHS frame, bracing, base plates</td></tr>
+          <tr><td>Finish</td><td>Sa 2.5 blast, epoxy primer, PU topcoat</td></tr>
+        </table></div>
+    </div>
+
+    <div class="card cy-calc rv">
+      <h3>Design basis</h3>
+      <div class="grid3">
+        <p><b>Inlet velocity</b><br>v = Q / (a·b) = 1.67 / (0.5 × 0.2) ≈ <b>16.7 m/s</b>. The target range is 15–20 m/s: high enough to separate dust, low enough to limit wear and re-entrainment.</p>
+        <p><b>Pressure drop</b> (Shepherd–Lapple)<br>N<sub>H</sub> = 16·a·b / De² = 6.4<br>ΔP = ½·ρ·v²·N<sub>H</sub> ≈ ½ × 1.2 × 16.7² × 6.4 ≈ <b>1.1 kPa</b></p>
+        <p><b>Cut size</b> (Lapple)<br>d<sub>50</sub> = √(9μb / 2πN<sub>e</sub>v(ρ<sub>p</sub>−ρ<sub>g</sub>)), with N<sub>e</sub> = 5.5 turns and μ = 2.0×10⁻⁵ Pa·s ≈ <b>6.5 µm</b>. Efficiency η = 1 / (1 + (d<sub>50</sub>/d)²).</p>
+      </div>
+    </div>
+
+    <div class="sec-head sub rv"><div class="kicker">Implementation</div><h2>From survey to handover</h2></div>
+    <ol class="cy-steps">
+      <li class="rv"><b>01</b><h3>Survey &amp; duty</h3><p>Measure airflow, temperature and dust load at the dryer. Take a dust sample to check particle size.</p></li>
+      <li class="rv"><b>02</b><h3>Design</h3><p>Size the cyclone, fan and ducting. Build the 3D model in SolidWorks and run FEA on the support frame. Issue the GA and shop drawings.</p></li>
+      <li class="rv"><b>03</b><h3>Fabrication</h3><p>Laser and plasma cutting, plate rolling, cone forming and welding. Fit the wear liner and do a trial assembly in our workshop.</p></li>
+      <li class="rv"><b>04</b><h3>Surface &amp; QC</h3><p>Sand blasting and painting. Check dimensions and welds visually, and check flange alignment.</p></li>
+      <li class="rv"><b>05</b><h3>Installation</h3><p>Anchor bolts and foundation check. Lift the cyclone and fan by crane. Connect the ducting, airlock valve and electrical panel.</p></li>
+      <li class="rv"><b>06</b><h3>Commissioning</h3><p>Measure airflow, pressure drop and fan vibration, and check emissions. Train operators and hand over the maintenance plan.</p></li>
+    </ol>
   </div>
 </section>
 

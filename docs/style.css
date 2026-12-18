@@ -196,6 +196,35 @@ figure{margin:0}
 .lb-nav.next{right:18px}
 @keyframes fade{from{opacity:0}}
 
+/* featured: cyclone separator */
+.cy{border-top:1px solid var(--line)}
+.cy-top{display:grid;grid-template-columns:2fr 1fr;gap:22px;align-items:stretch}
+.cy-shots{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cy-shots figure{position:relative;border-radius:14px;overflow:hidden;background:#fff;aspect-ratio:1/1}
+.cy-shots img{width:100%;height:100%;object-fit:contain;transition:transform .6s var(--ease)}
+.cy-shots figure:hover img{transform:scale(1.04)}
+.cy-shots figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 11px;font-weight:700;font-size:14.5px;background:linear-gradient(0deg,rgba(8,19,31,.92),transparent)}
+.cy-draw{display:flex;flex-direction:column}
+.cy-draw svg{width:100%;max-height:340px;flex:1}
+.cy-note{font-size:14px;margin-top:8px}
+.spec{width:100%;border-collapse:collapse;font-size:15px}
+.spec td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.spec td:first-child{color:var(--muted);padding-right:12px;width:46%}
+.spec td:last-child{font-weight:600}
+.spec tr:last-child td{border-bottom:0}
+.cy-calc{margin-top:22px}
+.cy-calc p{font-size:15.5px;color:#c6d2df}
+.cy-calc p b{color:#fff}
+.cy-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cy-steps li{position:relative;padding:28px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--red)}
+.cy-steps li:nth-child(even){border-top-color:var(--blue-hi)}
+.cy-steps li > b{font-size:14px;font-weight:800;letter-spacing:.12em;color:var(--red)}
+.cy-steps li:nth-child(even) > b{color:var(--blue-hi)}
+.cy-steps h3{font-size:20px;margin:6px 0 8px}
+.cy-steps p{color:var(--muted);font-size:15.5px}
+@media (max-width:1020px){.cy-top{grid-template-columns:1fr}.cy-steps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:680px){.cy-shots,.cy-steps{grid-template-columns:1fr}}
+
 /* reveal on scroll */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
