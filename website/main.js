@@ -9,9 +9,14 @@
 
   $('#yr').textContent = new Date().getFullYear();
 
-  // customer logos p23_01 … p23_18
-  $('#logos').innerHTML = Array.from({ length: 18 }, (_, i) =>
-    `<div class="rv"><img loading="lazy" src="img/p23_${String(i + 1).padStart(2, '0')}.webp" alt="Customer logo"></div>`).join('');
+  // customer logos: p23_01 … p23_18 from the profile, then extra customers by file name
+  const logos = [
+    ...Array.from({ length: 18 }, (_, i) => [`p23_${String(i + 1).padStart(2, '0')}`, 'Customer logo']),
+    ['cust_sika', 'Sika'],
+    ['cust_a1plastic', 'A1 Plastic'],
+  ];
+  $('#logos').innerHTML = logos.map(([f, alt]) =>
+    `<div class="rv"><img loading="lazy" src="img/${f}.webp" alt="${alt}"></div>`).join('');
 
   // nav: solid background after scrolling, mobile menu, active section
   const nav = $('#nav'), links = $('#links');
