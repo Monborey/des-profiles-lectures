@@ -1,36 +1,44 @@
-// DES public website: nav, reveal-on-scroll, count-up, customer logos, lightbox.
+// DES redesign mock-up (v2): header + mega menu, product category tabs, reveal, logos, lightbox.
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-
-  // The old dashboard lived at the site root with a service worker; it now lives in /portal/.
-  if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => {
-    if (!new URL(r.scope).pathname.includes('/portal/')) r.unregister();
-  })).catch(() => {});
-
   $('#yr').textContent = new Date().getFullYear();
 
-  // customer logos: p23_01 … p23_18 from the profile, then extra customers by file name
-  const logos = [
-    ...Array.from({ length: 18 }, (_, i) => [`p23_${String(i + 1).padStart(2, '0')}`, 'Customer logo']),
-    ['cust_sika', 'Sika'],
-    ['cust_a1plastic', 'A1 Plastic'],
-  ];
-  $('#logos').innerHTML = logos.map(([f, alt]) =>
-    `<div class="rv"><img loading="lazy" src="img/${f}.webp" alt="${alt}"></div>`).join('');
+  // customer logos (only on pages that have #logos)
+  const logoBox = $('#logos');
+  if (logoBox) {
+    const logos = [
+      ...Array.from({ length: 18 }, (_, i) => [`p23_${String(i + 1).padStart(2, '0')}`, 'Customer logo']),
+      ['cust_sika', 'Sika'], ['cust_a1plastic', 'A1 Plastic'],
+    ];
+    logoBox.innerHTML = logos.map(([f, alt]) => `<div class="rv"><img loading="lazy" src="img/${f}.webp" alt="${alt}"></div>`).join('');
+  }
 
-  // nav: solid background after scrolling, mobile menu, active section
-  const nav = $('#nav'), links = $('#links');
-  const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
+  // header: transparent over the home hero, solid elsewhere; mobile menu
+  const nav = $('#nav'), links = $('#links'), hasHero = !!$('.hero');
+  const onScroll = () => nav.classList.toggle('solid', !hasHero || scrollY > 40);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   $('#burger').onclick = () => { links.classList.toggle('open'); nav.classList.toggle('menu'); };
-  links.addEventListener('click', e => { if (e.target.closest('a')) { links.classList.remove('open'); nav.classList.remove('menu'); } });
-  const navMap = new Map($$('a[href^="#"]', links).map(a => [a.getAttribute('href').slice(1), a]));
-  const secObs = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    navMap.forEach(a => a.classList.remove('on'));
-    navMap.get(e.target.id)?.classList.add('on');
-  }), { rootMargin: '-45% 0px -50% 0px' });
-  $$('section[id]').forEach(s => secObs.observe(s));
+  links.addEventListener('click', e => { if (e.target.closest('a')) { links.classList.remove('open'); nav.classList.remove('menu'); $('.mm')?.classList.remove('open'); } });
+
+  // mega menu: hover on desktop (CSS); the caret button toggles it (keyboard, touch, mobile)
+  const mm = $('.mm'), mmBtn = $('.mm-btn');
+  if (mm) {
+    mmBtn.onclick = e => { e.stopPropagation(); const o = mm.classList.toggle('open'); mmBtn.setAttribute('aria-expanded', o); };
+    document.addEventListener('click', e => { if (!mm.contains(e.target)) { mm.classList.remove('open'); mmBtn.setAttribute('aria-expanded', false); } });
+    addEventListener('keydown', e => { if (e.key === 'Escape') { mm.classList.remove('open'); mmBtn.setAttribute('aria-expanded', false); } });
+  }
+
+  // products page: sticky category tabs follow the scroll
+  const tabs = $('#catTabs');
+  if (tabs) {
+    const map = new Map($$('a', tabs).map(a => [a.getAttribute('href').slice(1), a]));
+    const obs = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      map.forEach(a => a.classList.remove('on'));
+      const a = map.get(e.target.id); a?.classList.add('on'); a?.scrollIntoView({ block: 'nearest', inline: 'center' });
+    }), { rootMargin: '-35% 0px -60% 0px' });
+    map.forEach((_, id) => { const el = document.getElementById(id); if (el) obs.observe(el); });
+  }
 
   // reveal + count-up (staggered within each parent)
   const count = el => {
@@ -61,19 +69,15 @@
   let tx = 0; lb.addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true });
   lb.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) go(d < 0 ? 1 : -1); });
 
-  // zoomable figures: gallery = all zoom figures in the same container
   $$('.zoom').forEach(f => f.addEventListener('click', () => {
     const group = $$('.zoom', f.parentElement);
     open(group.map(g => ({ src: $('img', g).src, cap: $('figcaption', g)?.textContent || $('img', g).alt || '' })), group.indexOf(f));
   }));
-  // "See our crane projects" links: open that project's photo set
-  $$('[data-open-proj]').forEach(l => l.addEventListener('click', e => {
-    const card = $(`.proj[data-title="${l.dataset.openProj}"]`);
-    if (card) { e.preventDefault(); card.click(); }
-  }));
-  // project cards: open their photo set
   $$('.proj').forEach(b => b.addEventListener('click', () => {
     const title = b.dataset.title.replace('&amp;', '&');
     open(b.dataset.gallery.split(/\s+/).map(n => ({ src: `img/${n}.webp`, cap: title })));
   }));
+  // projects.html?open=Crane opens that project's photos (used by "See our crane projects")
+  const want = new URLSearchParams(location.search).get('open');
+  if (want) $(`.proj[data-title="${want}"]`)?.click();
 })();
