@@ -13,13 +13,74 @@
   },
   "items": [
     {
-      "id": "plc-s7-1200",
-      "title": "[1] Siemens S7-1200 PLC Course",
-      "desc": "26 interactive lessons: automation basics, TIA Portal, bit logic, timers, counters, math/move/compare, safety, HMI, PID. Quizzes included.",
+      "id": "plc-00",
+      "title": "[00] Industrial Automation Basics",
+      "desc": "1 lesson: automation pyramid, control panel equipment and basic electrical (Ohm's law, AC/DC, 1- and 3-phase, star/delta, safety). Quiz included.",
       "group": "student",
       "kind": "lecture",
       "locked": true,
-      "source": "[1]PLC_HTML_Lectures"
+      "source": "[1]PLC_HTML_Lectures",
+      "chapter": "[00]"
+    },
+    {
+      "id": "plc-01",
+      "title": "[01] Introduction to S7-1200 & TIA Portal",
+      "desc": "3 lessons: PLC hardware, scan cycle and memory areas; TIA Portal views, download and online monitoring; networks, branches and rungs. Quizzes included.",
+      "group": "student",
+      "kind": "lecture",
+      "locked": true,
+      "source": "[1]PLC_HTML_Lectures",
+      "chapter": "[01]"
+    },
+    {
+      "id": "plc-02",
+      "title": "[02] Bit Logic Instructions",
+      "desc": "3 lessons: NO/NC contacts and outputs, SET/RESET latching and flip-flops, positive and negative edges.",
+      "group": "student",
+      "kind": "lecture",
+      "locked": true,
+      "source": "[1]PLC_HTML_Lectures",
+      "chapter": "[02]"
+    },
+    {
+      "id": "plc-03",
+      "title": "[03] Timers",
+      "desc": "5 lessons: TON, TOF, TP and TONR with live timing charts, and changing timer parameters.",
+      "group": "student",
+      "kind": "lecture",
+      "locked": true,
+      "source": "[1]PLC_HTML_Lectures",
+      "chapter": "[03]"
+    },
+    {
+      "id": "plc-04",
+      "title": "[04] Counters",
+      "desc": "4 lessons: CTU, CTD, CTUD and a batch-conveyor counter application.",
+      "group": "student",
+      "kind": "lecture",
+      "locked": true,
+      "source": "[1]PLC_HTML_Lectures",
+      "chapter": "[04]"
+    },
+    {
+      "id": "plc-05",
+      "title": "[05] Math, Move & Other Instructions",
+      "desc": "9 lessons: math, move, compare, word logic, shift/rotate, program control, safety circuits, simulation and HMI.",
+      "group": "student",
+      "kind": "lecture",
+      "locked": true,
+      "source": "[1]PLC_HTML_Lectures",
+      "chapter": "[05]"
+    },
+    {
+      "id": "plc-06",
+      "title": "[06] PID Control",
+      "desc": "1 lesson: feedback control, ON-OFF with deadband, P, PI and PID with a live liquid-level simulator.",
+      "group": "student",
+      "kind": "lecture",
+      "locked": true,
+      "source": "[1]PLC_HTML_Lectures",
+      "chapter": "[06]"
     }
   ]
 }

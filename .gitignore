@@ -11,3 +11,5 @@ build/
 .DS_Store
 # designed company profiles (photos, names, contacts) — published only via docs/ (encrypted when locked)
 profiles/
+# student logins and content keys for the Members Area (managed by tools/admin.mjs)
+private/

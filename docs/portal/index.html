@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>DES · Company Profiles & Lectures</title>
+<title>DES · Members Area</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,6 +14,7 @@
     <h1 id="siteTitle">Company Profiles & Lectures</h1>
     <p class="muted" id="owner"></p>
   </div>
+  <div class="who" id="who"></div>
   <a href="../index.html" class="back">← Back to website</a>
 </header>
 
@@ -22,23 +23,10 @@
 </main>
 
 <footer class="muted">
-  🔒 Members area — items are encrypted (AES-256). Ask DES for your password.
-  <a href="index.html" id="allLink" hidden>Show all items</a>
+  🔒 Members area: lectures are encrypted (AES-256) and open only with your personal login. Ask DES for an account.
 </footer>
 
-<dialog id="dlg">
-  <form method="dialog" id="pwForm">
-    <h2 id="dlgTitle">Unlock</h2>
-    <p class="muted" id="dlgSub"></p>
-    <input type="password" id="pw" placeholder="Password" autocomplete="current-password" required>
-    <p class="err" id="err"></p>
-    <div class="progress" id="prog" hidden><div></div></div>
-    <menu>
-      <button type="button" class="ghost" id="cancel">Cancel</button>
-      <button type="submit" class="primary" id="go">Unlock & open</button>
-    </menu>
-  </form>
-</dialog>
+
 
 <div class="toast" id="toast"></div>
 <script src="app.js"></script>

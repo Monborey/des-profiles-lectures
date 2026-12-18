@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DES · Student Admin</title>
+<style>
+:root{--bg:#08131f;--card:#10233a;--card2:#152b46;--line:rgba(255,255,255,.1);--ink:#f3f6fa;--muted:#9fb0c4;--red:#e0312e;--blue:#4d8bff;--green:#4ade80;--amber:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header,main{max-width:1100px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;gap:14px;padding-top:28px;padding-bottom:18px;flex-wrap:wrap}
+header h1{margin:0;font-size:24px}
+header .sub{color:var(--muted);font-size:13px}
+.spacer{flex:1}
+button,.btn{font:inherit;font-size:14px;font-weight:600;border-radius:10px;padding:8px 14px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button:hover,.btn:hover{border-color:var(--red)}
+button.primary{background:var(--red);border-color:var(--red);color:#fff}
+button.danger{color:#ff8a87}
+button:disabled{opacity:.55;cursor:wait}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:18px}
+.bar.pending{border-color:rgba(251,191,36,.5)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--green);flex:none}
+.pending .dot{background:var(--amber)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-size:28px;line-height:1.1}
+.stat span{color:var(--muted);font-size:13px}
+.tools{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+input,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
+input:focus,textarea:focus{outline:2px solid rgba(77,139,255,.5);border-color:transparent}
+.tools input{max-width:320px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:var(--card2)}
+tr:last-child td{border-bottom:0}
+td .u{font-family:ui-monospace,Menlo,monospace;font-weight:700}
+td .n{color:var(--muted);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px;background:rgba(77,139,255,.15);color:#9cc0ff}
+.chip.all{background:rgba(224,49,46,.18);color:#ff9f9c}
+.badge{font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px}
+.badge.on{background:rgba(74,222,128,.13);color:var(--green)}
+.badge.off{background:rgba(255,255,255,.07);color:var(--muted)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.acts button{padding:6px 10px;font-size:13px}
+.empty{text-align:center;color:var(--muted);padding:40px}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:24px;width:min(520px,94vw)}
+dialog::backdrop{background:rgba(3,8,14,.7)}
+dialog h2{margin:0 0 14px;font-size:20px}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 5px}
+.items{display:grid;gap:6px;max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:10px}
+.items label{display:flex;gap:8px;align-items:center;margin:0;color:var(--ink);font-weight:500}
+.items label.all{font-weight:700;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:2px}
+.items input{width:auto}
+menu{display:flex;justify-content:flex-end;gap:8px;padding:0;margin:18px 0 0}
+.card{background:var(--bg);border:1px dashed rgba(224,49,46,.6);border-radius:12px;padding:16px;font-family:ui-monospace,Menlo,monospace;font-size:14px;white-space:pre-wrap;line-height:1.6}
+.hint{color:var(--muted);font-size:13px;margin-top:8px}
+.err{color:#ff8a87;font-size:13px;min-height:1.3em;margin-top:8px}
+pre.log{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;max-height:320px;overflow:auto;font-size:12.5px;white-space:pre-wrap}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);background:#fff;color:#08131f;padding:10px 16px;border-radius:10px;font-weight:600;transition:transform .25s}
+.toast.on{transform:translate(-50%,0)}
+@media (max-width:760px){.stats{grid-template-columns:1fr}th:nth-child(3),td:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Student Admin</h1><div class="sub">DES Members Area · runs only on this Mac</div></div>
+  <span class="spacer"></span>
+  <a class="btn" id="liveLink" target="_blank" rel="noopener">Open portal ↗</a>
+  <button class="primary" id="addBtn">+ Add student</button>
+</header>
+<main>
+  <div class="bar" id="bar"><span class="dot"></span><span id="barText">Loading…</span><span class="spacer"></span>
+    <button id="previewBtn" title="Build locally without pushing">Preview locally</button>
+    <button class="primary" id="publishBtn">Publish</button></div>
+  <div class="stats">
+    <div class="stat"><b id="sTotal">0</b><span>students</span></div>
+    <div class="stat"><b id="sActive">0</b><span>active logins</span></div>
+    <div class="stat"><b id="sItems">0</b><span>locked lectures</span></div>
+  </div>
+  <div class="tools"><input id="search" placeholder="Search name or username…" autocomplete="off"></div>
+  <table>
+    <thead><tr><th>Student</th><th>Access</th><th>Created</th><th>Status</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="hint">Changes are saved on this Mac at once. Students see them only after you click <b>Publish</b>.
+    Removing or disabling a student changes the keys of their lectures, so their saved copy stops working after Publish.</p>
+</main>
+
+<dialog id="edit">
+  <form id="editForm">
+    <h2 id="editTitle">Add student</h2>
+    <label for="fName">Full name</label><input id="fName" placeholder="e.g. Sok Dara" required>
+    <label for="fUser">Username (used to log in)</label><input id="fUser" placeholder="e.g. sokdara" autocomplete="off" required>
+    <label>Lectures this student can open</label><div class="items" id="fItems"></div>
+    <label for="fNote">Note (only you see this)</label><input id="fNote" placeholder="e.g. Class 2026-A, phone 012…">
+    <p class="err" id="fErr"></p>
+    <menu><button type="button" id="editCancel">Cancel</button><button class="primary" id="editSave">Save</button></menu>
+  </form>
+</dialog>
+
+<dialog id="cardDlg">
+  <h2>Login card</h2>
+  <div class="card" id="cardText"></div>
+  <p class="hint" id="cardHint">Send this to the student, for example by Telegram. It works after you click Publish.</p>
+  <menu><button id="cardCopy">Copy</button><button class="primary" id="cardClose">Done</button></menu>
+</dialog>
+
+<dialog id="logDlg">
+  <h2 id="logTitle">Publishing…</h2>
+  <pre class="log" id="logText">Building and encrypting lectures…</pre>
+  <menu><button class="primary" id="logClose" disabled>Close</button></menu>
+</dialog>
+
+<div class="toast" id="toast"></div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200); };
+  const call = async (method, url, body) => {
+    const r = await fetch('/api/' + url, { method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+    const j = await r.json(); if (!r.ok) throw new Error(j.error || r.statusText); return j;
+  };
+  let S = { students: [], items: [] }, editing = null;
+  const short = id => (S.items.find(i => i.id === id)?.title.match(/^\[\d+\]/) || [id])[0];
+
+  async function refresh() {
+    S = await call('GET', 'state');
+    $('liveLink').href = S.liveUrl;
+    $('sTotal').textContent = S.students.length;
+    $('sActive').textContent = S.students.filter(s => s.active !== false).length;
+    $('sItems').textContent = S.items.length;
+    $('bar').classList.toggle('pending', S.unpublished);
+    $('barText').textContent = S.unpublished ? 'You have changes that students can’t see yet. Click Publish to put them live.' : 'Everything is published. Students see the current list.';
+    render();
+  }
+
+  function render() {
+    const q = $('search').value.trim().toLowerCase();
+    const list = S.students.filter(s => !q || (s.username + ' ' + s.name + ' ' + (s.note || '')).toLowerCase().includes(q));
+    $('rows').innerHTML = list.length ? list.map(s => {
+      const access = s.items.includes('*') ? '<span class="chip all">All student lectures</span>'
+        : s.items.length ? s.items.map(i => `<span class="chip">${esc(short(i))}</span>`).join('') : '<span class="n">None</span>';
+      const on = s.active !== false;
+      return `<tr data-u="${esc(s.username)}">
+        <td><div class="u">${esc(s.username)}</div><div class="n">${esc(s.name)}${s.note ? ' · ' + esc(s.note) : ''}</div></td>
+        <td><div class="chips">${access}</div></td>
+        <td class="n">${esc(s.created || '')}</td>
+        <td><span class="badge ${on ? 'on' : 'off'}">${on ? 'Active' : 'Disabled'}</span></td>
+        <td><div class="acts">
+          <button data-a="card">Login card</button>
+          <button data-a="edit">Edit</button>
+          <button data-a="reset">New password</button>
+          <button data-a="toggle">${on ? 'Disable' : 'Enable'}</button>
+          <button data-a="del" class="danger">Remove</button>
+        </div></td></tr>`;
+    }).join('') : `<tr><td colspan="5" class="empty">${S.students.length ? 'No match.' : 'No students yet. Click <b>+ Add student</b> to create the first login.'}</td></tr>`;
+  }
+
+  function loginCard(s) {
+    const items = s.items.includes('*') ? 'All student lectures' : s.items.map(i => S.items.find(x => x.id === i)?.title || i).join('\n  ') || 'None yet';
+    return `DES Members Area\n${S.liveUrl}\n\nName:     ${s.name}\nUsername: ${s.username}\nPassword: ${s.password}\n\nLectures:\n  ${items}\n\nKeep this password private.`;
+  }
+  function showCard(s, fresh) {
+    $('cardText').textContent = loginCard(s);
+    $('cardHint').textContent = fresh ? 'New login created. Send this to the student (e.g. by Telegram). It works after you click Publish.' : 'Send this to the student, for example by Telegram.';
+    $('cardDlg').showModal();
+  }
+  $('cardCopy').onclick = () => navigator.clipboard.writeText($('cardText').textContent).then(() => toast('Copied'));
+  $('cardClose').onclick = () => $('cardDlg').close();
+
+  function openEdit(s) {
+    editing = s || null;
+    $('editTitle').textContent = s ? 'Edit ' + s.username : 'Add student';
+    $('fName').value = s?.name || ''; $('fUser').value = s?.username || ''; $('fUser').disabled = !!s;
+    $('fNote').value = s?.note || ''; $('fErr').textContent = '';
+    const sel = new Set(s ? s.items : ['*']), all = sel.has('*');
+    $('fItems').innerHTML = `<label class="all"><input type="checkbox" value="*" ${all ? 'checked' : ''}> All student lectures (also future ones)</label>` +
+      S.items.map(i => `<label><input type="checkbox" value="${esc(i.id)}" ${all || sel.has(i.id) ? 'checked' : ''} ${all && i.group === 'student' ? 'disabled' : ''}> ${esc(i.title)}</label>`).join('');
+    $('edit').showModal(); (s ? $('fName') : $('fName')).focus();
+  }
+  $('fItems').addEventListener('change', e => {
+    if (e.target.value !== '*') return;
+    const on = e.target.checked;
+    $('fItems').querySelectorAll('input:not([value="*"])').forEach(c => { const it = S.items.find(i => i.id === c.value); if (it?.group === 'student') { c.checked = on; c.disabled = on; } });
+  });
+  $('fName').addEventListener('input', () => {   // suggest a username from the name
+    if (editing || $('fUser').dataset.touched) return;
+    $('fUser').value = $('fName').value.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '').slice(0, 32);
+  });
+  $('fUser').addEventListener('input', () => $('fUser').dataset.touched = 1);
+  $('editCancel').onclick = () => $('edit').close();
+  $('editForm').onsubmit = async e => {
+    e.preventDefault();
+    const boxes = [...$('fItems').querySelectorAll('input:checked')].map(c => c.value);
+    const items = boxes.includes('*') ? ['*', ...boxes.filter(id => S.items.find(i => i.id === id)?.group !== 'student' && id !== '*')] : boxes;
+    const body = { name: $('fName').value, note: $('fNote').value, items };
+    try {
+      if (editing) { await call('PUT', 'students/' + encodeURIComponent(editing.username), body); $('edit').close(); toast('Saved'); }
+      else { const r = await call('POST', 'students', { ...body, username: $('fUser').value }); $('edit').close(); delete $('fUser').dataset.touched; await refresh(); return showCard(r.student, true); }
+      refresh();
+    } catch (err) { $('fErr').textContent = err.message; }
+  };
+
+  $('rows').onclick = async e => {
+    const a = e.target.dataset.a; if (!a) return;
+    const u = e.target.closest('tr').dataset.u, s = S.students.find(x => x.username === u), url = 'students/' + encodeURIComponent(u);
+    try {
+      if (a === 'card') return showCard(s);
+      if (a === 'edit') return openEdit(s);
+      if (a === 'reset') { if (!confirm(`Make a new password for ${u}? The old one stops working after Publish.`)) return; const r = await call('POST', url + '/reset'); await refresh(); return showCard(r.student, true); }
+      if (a === 'toggle') { await call('PUT', url, { active: s.active === false }); toast(s.active === false ? 'Enabled' : 'Disabled'); }
+      if (a === 'del') { if (!confirm(`Remove ${u} (${s.name})? They lose access after Publish. This cannot be undone.`)) return; await call('DELETE', url); toast('Removed'); }
+      refresh();
+    } catch (err) { alert(err.message); }
+  };
+
+  async function publish(localOnly) {
+    $('logTitle').textContent = localOnly ? 'Building preview…' : 'Publishing…';
+    $('logText').textContent = 'Building and encrypting lectures…'; $('logClose').disabled = true; $('logDlg').showModal();
+    try { const r = await call('POST', 'publish', { localOnly }); $('logTitle').textContent = r.ok ? (localOnly ? 'Preview ready' : 'Published ✓') : 'Publish failed'; $('logText').textContent = r.log; }
+    catch (err) { $('logTitle').textContent = 'Error'; $('logText').textContent = err.message; }
+    $('logClose').disabled = false; refresh();
+  }
+  $('publishBtn').onclick = () => publish(false);
+  $('previewBtn').onclick = () => publish(true);
+  $('logClose').onclick = () => $('logDlg').close();
+  $('addBtn').onclick = () => openEdit();
+  $('search').oninput = render;
+  refresh().catch(err => { $('barText').textContent = 'Error: ' + err.message; });
+})();
+</script>
+</body>
+</html>

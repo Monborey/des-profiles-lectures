@@ -4,19 +4,20 @@ A GitHub Pages site with two parts:
 
 - **Public company website** (`/`): Dynamic Engineering Steels: about, services, projects,
   workshop, team, customers and contact. Anyone can see it.
-- **Members Area** (`/portal/`): the **Login** button. Lectures / TP for **students**. Every item can be **🔒 Locked** (AES-256 encrypted, password
-  needed) or **🔓 Unlocked** (open to anyone with the link).
+- **Members Area** (`/portal/`): the **Login** button. Lectures / TP for **students**. Each student logs in
+  with their **own username and password** and sees only the lectures you gave them. Items can be
+  **🔒 Locked** (AES-256 encrypted) or **🔓 Unlocked** (open to anyone with the link).
 
 ## Folder layout
 
 | Path | What | Pushed to GitHub? |
 |---|---|---|
 | `[1]…[6]…/` | Your original lectures and PDFs | **No** (private) |
-| `secrets.json` | Passwords per group (`student` for lectures) | **No** |
+| `private/` | Student logins (`students.json`) and lecture keys (`keys.json`) | **No** |
 | `build/` | Photos extracted from the PDFs | **No** |
 | `config.json` | List of items, with `locked: true/false` | Yes |
 | `website/` | Public DES website: `index.html`, `style.css`, `main.js`, `img/` | Yes (public) |
-| `site/`, `tools/` | Members Area code and build scripts | Yes |
+| `site/`, `tools/` | Members Area code, build script, student admin (`tools/admin.mjs`) | Yes |
 | `docs/` | **The published website** (built output) | Yes |
 
 ## Everyday use
@@ -25,29 +26,28 @@ A GitHub Pages site with two parts:
 Edit `website/index.html` (text), `website/style.css` (look) or add photos to `website/img/`.
 Then run `node tools/build.mjs` and push. Everything in `website/` is public.
 
+### Manage students (admin)
+```bash
+node tools/admin.mjs        # then open http://localhost:8100
+```
+- **+ Add student**: enter the name, pick the lectures (or *All student lectures*). A password is
+  generated and a **Login card** is shown: copy it and send it to the student (e.g. by Telegram).
+- **Edit / New password / Disable / Remove** a student at any time.
+- Click **Publish** to rebuild and push. Changes reach students about a minute later.
+- Removing or disabling a student gives their lectures new keys, so their saved copy stops working.
+
+The admin runs only on this Mac. Back up the `private/` folder: it is the only copy of the logins.
+
 ### Lock or unlock an item
 1. In `config.json`, set `"locked": true` or `"locked": false` for the item.
-2. Rebuild: `node tools/build.mjs`
-3. Commit and push `docs/` and `config.json`.
-
-### Share with a student
-Open the Members Area (`/portal/`), click **Copy share link** on the item, and send that link.
-If the item is locked, send the password **separately** (for example by Telegram).
-The share link shows only that one item, not your whole list.
-
-### Change a password
-1. Edit `secrets.json`.
-2. Run `node tools/build.mjs`, then push.
-
-Old passwords stop working for new visitors. People who already unlocked an item on their
-device keep that copy until they click **Lock again** or clear their browser data.
-After a rebuild, the dashboard asks for the password again.
+2. Rebuild: `node tools/build.mjs` (or Publish in the admin), then push.
 
 ### Add a new lecture or TP (e.g. `[2]Machine_learning_Lectures`)
 1. The folder needs an `index.html` as its start page.
 2. Add an item to `config.json` with `"group": "student"`, `"kind": "lecture"` (or `"tp"`),
-   and `"source": "[2]Machine_learning_Lectures"`.
-3. `node tools/build.mjs`
+   and `"source": "[2]Machine_learning_Lectures"`. To publish one chapter of a course, add
+   `"chapter": "[02]"`: only `assets/` and the folder starting with `[02]` are packed, with its own start page.
+3. Give it to students in the admin (students with *All student lectures* get it automatically), then Publish.
 
 Also add new private folders to `.gitignore` (the `[1]`–`[6]` folders are already listed).
 
@@ -68,10 +68,11 @@ git add -A && git commit -m "update" && git push
 Live at https://monborey.github.io/des-profiles-lectures/ (Pages: `main` / `/docs`), about a minute after pushing.
 
 ## How the lock works
-- `tools/build.mjs` packs each locked item into a single file `docs/portal/vault/<id>.bin`.
-  It is encrypted with AES-256-GCM, using a key made from the group password with PBKDF2-SHA256
-  (250,000 rounds). Nothing readable from a locked item is pushed to GitHub.
-- In the browser, the correct password decrypts the item into this browser's storage.
-  A service worker (`sw.js`) then serves it at `portal/v/<id>/…`.
-- The lock is only as strong as the password. Use long passwords.
-- Anyone you give the password to can save or copy what they see.
+- `tools/build.mjs` packs each locked item into one file `docs/portal/vault/<id>.bin`, encrypted with
+  AES-256-GCM and its own random key (kept in `private/keys.json`).
+- `docs/portal/accounts.json` holds, for each student, the keys of *their* lectures, encrypted with a key
+  made from their password (PBKDF2-SHA256, 250,000 rounds). Usernames are stored only as hashes.
+- In the browser, the right username and password unlock those keys; the lecture is decrypted into this
+  browser's storage and a service worker (`sw.js`) serves it at `portal/v/<id>/…`. **Log out** clears it.
+- A lecture's key changes when someone loses access to it, so removed students can't open new versions.
+- A login is only as strong as its password, and anyone you give access to can copy what they see.
