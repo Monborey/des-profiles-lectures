@@ -66,6 +66,11 @@
     const group = $$('.zoom', f.parentElement);
     open(group.map(g => ({ src: $('img', g).src, cap: $('figcaption', g)?.textContent || $('img', g).alt || '' })), group.indexOf(f));
   }));
+  // "See our crane projects" links: open that project's photo set
+  $$('[data-open-proj]').forEach(l => l.addEventListener('click', e => {
+    const card = $(`.proj[data-title="${l.dataset.openProj}"]`);
+    if (card) { e.preventDefault(); card.click(); }
+  }));
   // project cards: open their photo set
   $$('.proj').forEach(b => b.addEventListener('click', () => {
     const title = b.dataset.title.replace('&amp;', '&');

@@ -24,7 +24,7 @@
       "kind": "lecture",
       "locked": true,
       "size": 117755,
-      "v": "811ed6e06518b0d7"
+      "v": "1ddd94232b1a8338"
     },
     {
       "id": "plc-01",
@@ -34,7 +34,7 @@
       "kind": "lecture",
       "locked": true,
       "size": 157355,
-      "v": "867e3ad32bb41e72"
+      "v": "8df1655804e333cc"
     },
     {
       "id": "plc-02",
@@ -44,7 +44,7 @@
       "kind": "lecture",
       "locked": true,
       "size": 113357,
-      "v": "fa8000aa1eecf7d3"
+      "v": "8ec383cb474ccd9e"
     },
     {
       "id": "plc-03",
@@ -54,7 +54,7 @@
       "kind": "lecture",
       "locked": true,
       "size": 103373,
-      "v": "4bea7c2052664b17"
+      "v": "11c76e59a7596d0c"
     },
     {
       "id": "plc-04",
@@ -64,7 +64,7 @@
       "kind": "lecture",
       "locked": true,
       "size": 94028,
-      "v": "0499635198e97fdc"
+      "v": "9422c355b88f1d95"
     },
     {
       "id": "plc-05",
@@ -74,7 +74,7 @@
       "kind": "lecture",
       "locked": true,
       "size": 175618,
-      "v": "512b9d78944c3a3f"
+      "v": "625808bfb314f8dc"
     },
     {
       "id": "plc-06",
@@ -84,7 +84,7 @@
       "kind": "lecture",
       "locked": true,
       "size": 83521,
-      "v": "d03d29d9869583c3"
+      "v": "159f9affa1a90c5b"
     },
     {
       "id": "scada-dust-line",
@@ -94,7 +94,7 @@
       "kind": "dashboard",
       "locked": true,
       "size": 40162,
-      "v": "3b0ec6a005b9c1c1"
+      "v": "76dfbe03d3012c69"
     }
   ]
 }
