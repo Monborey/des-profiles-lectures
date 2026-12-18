@@ -263,6 +263,34 @@ figure{margin:0}
 }
 @media (max-width:680px){.oc-wrap{padding:24px 18px}.oc-divs{grid-template-columns:1fr}}
 
+/* new equipment: press brake */
+.fac figure.fit,.pb-photo{background:#fff}
+.fac figure.fit img,.pb-photo img{object-fit:contain}
+.pb-feat{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+.pb-photo{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:1050/790}
+.pb-photo img{width:100%;height:100%;transition:transform .6s var(--ease)}
+.pb-photo:hover img{transform:scale(1.03)}
+.pb-photo figcaption{position:absolute;left:0;right:0;top:0;padding:12px 16px 26px;font-weight:700;font-size:14px;color:#fff;background:linear-gradient(180deg,rgba(8,19,31,.85),transparent)}
+.pb-spec .spec td{padding:7px 0}
+.pb-cap{margin-top:22px}
+.pb-cap-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}
+.pb-keys{display:flex;gap:10px}
+.pb-keys span{padding:8px 14px;border-radius:12px;background:rgba(224,49,46,.12);border:1px solid rgba(224,49,46,.35);font-size:14px;color:#dbe4ee}
+.pb-keys b{color:#fff;font-size:18px;margin-right:4px}
+.cap-scroll{overflow-x:auto}
+.cap{width:100%;border-collapse:collapse;min-width:560px;font-size:15px;text-align:center}
+.cap th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px;border-bottom:2px solid var(--line)}
+.cap th small{display:block;text-transform:none;letter-spacing:0;font-weight:500;color:var(--dim)}
+.cap td{padding:10px;border-bottom:1px solid var(--line);font-weight:600}
+.cap td:first-child{font-weight:800;color:#fff}
+.cap td:nth-child(2){color:var(--muted);font-weight:500}
+.cap td.full{color:#7fe3a5}
+.cap tbody tr:hover{background:rgba(255,255,255,.03)}
+.pb-notes{margin-top:22px}
+.pb-notes p{font-size:15px;color:#c6d2df}
+.pb-notes b{color:#fff}
+@media (max-width:1020px){.pb-feat{grid-template-columns:1fr}}
+
 /* reveal on scroll */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
