@@ -291,6 +291,37 @@ figure{margin:0}
 .pb-notes b{color:#fff}
 @media (max-width:1020px){.pb-feat{grid-template-columns:1fr}}
 
+/* latest project: K-Cement sand drying line */
+.pnew{align-self:flex-start;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;background:rgba(224,49,46,.15);color:#ff8f8c;border:1px solid rgba(224,49,46,.4)}
+.kc{margin-top:56px;padding:34px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(160deg,var(--panel2),var(--panel))}
+.kc-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.kc-head h3{font-size:clamp(24px,3vw,34px);margin-bottom:10px}
+.kc-head p{color:var(--muted);max-width:760px}
+.kc-upd{flex:none;font-size:13px;font-weight:700;padding:6px 12px;border-radius:10px;background:rgba(77,139,255,.14);color:var(--blue-hi)}
+.kc-track{list-style:none;padding:0;margin:28px 0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;counter-reset:none}
+.kc-track li{position:relative;padding:12px 12px 12px 48px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-weight:700;line-height:1.25}
+.kc-track li small{display:block;color:var(--dim);font-weight:600;font-size:12.5px;margin-top:2px}
+.kc-track li b{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:rgba(255,255,255,.08);color:var(--muted)}
+.kc-track li.done b{background:#0aac23;color:#fff}
+.kc-track li.done small{color:#7fe3a5}
+.kc-track li.now{border-color:rgba(224,49,46,.6);background:rgba(224,49,46,.1)}
+.kc-track li.now b{background:var(--red);color:#fff;animation:pulse 1.6s ease-in-out infinite}
+.kc-track li.now small{color:#ff8f8c}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(224,49,46,.25)}}
+.kc-photos{display:grid;grid-template-columns:1.3fr 1.3fr 1.3fr 1fr;gap:12px}
+.kc-photos figure{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--panel)}
+.kc-photos figure.tall{aspect-ratio:auto;grid-row:span 1}
+.kc-photos figure.fit{background:#fff}
+.kc-photos img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.kc-photos figure.fit img{object-fit:contain}
+.kc-photos figure:hover img{transform:scale(1.05)}
+.kc-photos figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;font-weight:700;font-size:13.5px;color:#fff;background:linear-gradient(0deg,rgba(8,19,31,.92),transparent)}
+.kc-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;margin-top:18px}
+.kc-grid .card{padding:26px}
+.kc-scope td:first-child{width:34%}
+@media (max-width:1020px){.kc-track{grid-template-columns:1fr 1fr}.kc-photos{grid-template-columns:1fr 1fr}.kc-photos figure.tall{aspect-ratio:4/3}.kc-grid{grid-template-columns:1fr}}
+@media (max-width:680px){.kc{padding:22px}.kc-track{grid-template-columns:1fr}}
+
 /* reveal on scroll */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
