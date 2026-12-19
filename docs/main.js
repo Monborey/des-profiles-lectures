@@ -73,9 +73,10 @@
     const group = $$('.zoom', f.parentElement);
     open(group.map(g => ({ src: $('img', g).src, cap: $('figcaption', g)?.textContent || $('img', g).alt || '' })), group.indexOf(f));
   }));
-  $$('.proj').forEach(b => b.addEventListener('click', () => {
-    const title = b.dataset.title.replace('&amp;', '&');
-    open(b.dataset.gallery.split(/\s+/).map(n => ({ src: `img/${n}.webp`, cap: title })));
+  // project cards and product galleries: data-gallery="img names", optional data-caps="cap 1|cap 2|..."
+  $$('[data-gallery]').forEach(b => b.addEventListener('click', () => {
+    const title = b.dataset.title.replace('&amp;', '&'), caps = (b.dataset.caps || '').split('|');
+    open(b.dataset.gallery.split(/\s+/).map((n, i) => ({ src: `img/${n}.webp`, cap: caps[i] ? `${title} — ${caps[i]}` : title })));
   }));
   // projects.html?open=Crane opens that project's photos (used by "See our crane projects")
   const want = new URLSearchParams(location.search).get('open');

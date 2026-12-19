@@ -218,7 +218,7 @@ def strip_head(sec_html):
 ico = lambda p: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{p}</svg>'
 tiles = [
     ('services.html', 'img/p16_12.webp', 'Services', 'Design, fabrication, installation, commissioning and maintenance.'),
-    ('products.html', 'img/prod_panel.webp', 'Products', 'Cranes, electrical &amp; automation, mechanical parts, cables and coders.'),
+    ('products.html', 'img/panel_01.webp', 'Products', 'Cranes, electrical &amp; automation, mechanical parts, cables and coders.'),
     ('projects.html', 'img/kc_3d.webp', 'Projects', 'Production lines, cranes, pipelines, automation and more.'),
     ('workshop.html', 'img/pressbrake_160t.webp', 'Workshop', 'Laser and plasma cutting, 160 t press brake, machining and coating.'),
     ('about.html', 'img/p19_01.webp', 'About us', 'Our team, organization, partners and customers.'),

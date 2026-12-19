@@ -164,3 +164,18 @@ main.light .cy{border-top:0}
   .cat-page .pcat-grid{grid-template-columns:1fr}
   .page-head{padding:110px 0 40px}
 }
+
+/* product card photo gallery (Control panels) */
+button.pc-gal{display:block;position:relative;border:0;padding:0;cursor:zoom-in;font:inherit;width:calc(100% + 36px)}
+button.pc-gal img{object-position:center 30%}
+.pc-badge{position:absolute;right:10px;bottom:10px;background:rgba(8,19,31,.82);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;pointer-events:none}
+button.pc-gal:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+
+/* service job block (bake oven heater replacement) */
+.kc-upd.done{background:rgba(10,172,35,.14);color:#08801c}
+.kc-photos.five{grid-template-columns:repeat(5,1fr)}
+.hj-cta{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:18px;padding:18px 22px;border-radius:14px;border:1px solid var(--line);background:var(--bg2)}
+.hj-cta p{margin:0;max-width:720px;color:var(--muted)}
+.hj-cta p b{color:var(--ink)}
+@media (max-width:1020px){.kc-photos.five{grid-template-columns:1fr 1fr}.kc-photos.five figure:last-child{grid-column:span 2;aspect-ratio:16/9}}
+@media (max-width:680px){.kc-photos.five{grid-template-columns:1fr}.kc-photos.five figure:last-child{grid-column:auto;aspect-ratio:4/3}}
